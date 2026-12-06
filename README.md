@@ -2,7 +2,7 @@
 
 A [QuickShell](https://quickshell.org/)-based greeter for [greetd](https://sr.ht/~kennylevinsen/greetd/). It provides a simple QML-based login interface for Wayland.
 
-Based on [taleroangel/greetd-qsgreeter](https://github.com/taleroangel/greetd-qsgreeter) (MIT). This version swaps the niri setup for Hyprland, makes the greeter fully usable from the keyboard, shows PAM and greetd errors instead of failing silently, and adds CI and the AUR package [qsgreeter-hyprland-git](https://aur.archlinux.org/packages/qsgreeter-hyprland-git).
+Based on [taleroangel/greetd-qsgreeter](https://github.com/taleroangel/greetd-qsgreeter) (MIT). This version swaps the niri setup for Hyprland, makes the greeter fully usable from the keyboard, shows PAM and greetd errors instead of failing silently, and adds CI and the AUR package [qsgreeter-hyprland](https://aur.archlinux.org/packages/qsgreeter-hyprland).
 
 | User List | Login Screen |
 | :---: | :---: |
@@ -42,12 +42,12 @@ sudo make uninstall
 ```
 
 ### Arch Linux
-Available in the AUR as [qsgreeter-hyprland-git](https://aur.archlinux.org/packages/qsgreeter-hyprland-git).
-It builds from this repository and depends on `greetd`, `quickshell`, `glib2` and `accountsservice`;
+Available in the AUR as [qsgreeter-hyprland](https://aur.archlinux.org/packages/qsgreeter-hyprland).
+It is built from the tagged releases of this repository and depends on `greetd`, `quickshell`, `glib2` and `accountsservice`;
 `hyprland` is an optional dependency, install it yourself to use the provided compositor config.
 
 ```sh
-paru -S qsgreeter-hyprland-git   # or: yay -S qsgreeter-hyprland-git
+paru -S qsgreeter-hyprland   # or: yay -S qsgreeter-hyprland
 ```
 
 The package installs the greeter into `/etc/xdg/quickshell/qsgreeter` and the Hyprland config into
@@ -57,8 +57,8 @@ The package installs the greeter into `/etc/xdg/quickshell/qsgreeter` and the Hy
 Without an AUR helper:
 
 ```sh
-git clone https://aur.archlinux.org/qsgreeter-hyprland-git.git
-cd qsgreeter-hyprland-git
+git clone https://aur.archlinux.org/qsgreeter-hyprland.git
+cd qsgreeter-hyprland
 makepkg -si
 ```
 
@@ -94,7 +94,7 @@ binary directly works too but shows a warning banner on the greeter screen.
 ### Testing on real greetd
 Try the greeter from a text console before you reboot into it, and keep a way back:
 
-1. Install the package (`paru -S qsgreeter-hyprland-git`, or `sudo make install` from a clone).
+1. Install the package (`paru -S qsgreeter-hyprland`, or `sudo make install` from a clone).
 2. Back up greetd's config: `sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.bak`.
 3. Set `[default_session]` in `/etc/greetd/config.toml` to the `start-hyprland` command above,
    with `user = "greeter"`.
