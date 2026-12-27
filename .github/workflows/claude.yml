@@ -65,4 +65,4 @@ jobs:
             actions: read
           claude_args: >-
             --max-turns 40
-            --allowed-tools "Bash(make install DESTDIR=*),Bash(make uninstall DESTDIR=*),Bash(qmllint *),Bash(git log *),Bash(git diff *),Bash(git status),Bash(git show *),Bash(find *),Bash(grep *),Bash(ls *),Bash(mktemp *),Bash(jq *)"
+            --allowed-tools "Bash(qmllint *),Bash(git log *),Bash(git diff *),Bash(git status),Bash(git show *),Bash(grep *),Bash(ls *),Bash(mktemp *),Bash(jq *)"
